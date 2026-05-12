@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Publishing to Microsoft Store — TubeDesk Guide</title>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --surface2: #1a1a24;
+      --border: #2a2a3a;
+      --accent: #0078d4;
+      --accent2: #50e6ff;
+      --green: #13a10e;
+      --green-bg: #0d2b0d;
+      --green-border: #1a4a1a;
+      --yellow: #ffd700;
+      --yellow-bg: #2a2400;
+      --yellow-border: #4a3f00;
+      --red: #ff4444;
+      --red-bg: #2a0a0a;
+      --red-border: #4a1a1a;
+      --text: #e8e8f0;
+      --muted: #8888aa;
+      --code-bg: #0d0d16;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, #0a0a1a 0%, #0d1a2e 50%, #0a0a1a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 60px 24px 50px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(0,120,212,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,120,212,0.15);
+      border: 1px solid rgba(0,120,212,0.4);
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 13px;
+      color: var(--accent2);
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+    header h1 {
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, #ffffff 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+    }
+    header p {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 620px;
+      margin: 0 auto 28px;
+    }
+    .header-meta {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .meta-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .meta-chip span { color: var(--text); font-weight: 600; }
+
+    /* ── Layout ── */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── TOC ── */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin: 40px auto;
+      max-width: 960px;
+      margin-left: 24px;
+      margin-right: 24px;
+    }
+    @media (min-width: 1008px) { .toc { margin-left: auto; margin-right: auto; } }
+    .toc h2 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .toc ol {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 6px;
+    }
+    .toc li a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--accent2);
+      text-decoration: none;
+      font-size: 14px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+    .toc li a:hover { background: rgba(80,230,255,0.08); }
+    .toc-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      background: rgba(0,120,212,0.2);
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent2);
+      flex-shrink: 0;
+    }
+
+    /* ── Sections ── */
+    .section {
+      max-width: 960px;
+      margin: 0 auto 64px;
+      padding: 0 24px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .step-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, var(--accent), #005a9e);
+      border-radius: 14px;
+      font-size: 22px;
+      font-weight: 800;
+      color: white;
+      flex-shrink: 0;
+      box-shadow: 0 4px 20px rgba(0,120,212,0.3);
+    }
+    .section-header-text h2 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+    }
+    .section-header-text p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 28px 0 12px;
+      color: var(--text);
+    }
+    p { margin-bottom: 14px; color: var(--text); }
+    p:last-child { margin-bottom: 0; }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ── Callouts ── */
+    .callout {
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 20px 0;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .callout-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+    .callout-body { flex: 1; }
+    .callout-body strong { display: block; margin-bottom: 4px; font-size: 14px; }
+    .callout-body p { font-size: 14px; margin: 0; }
+    .callout.success { background: var(--green-bg); border: 1px solid var(--green-border); }
+    .callout.success .callout-body strong { color: #4ec94e; }
+    .callout.warning { background: var(--yellow-bg); border: 1px solid var(--yellow-border); }
+    .callout.warning .callout-body strong { color: var(--yellow); }
+    .callout.error { background: var(--red-bg); border: 1px solid var(--red-border); }
+    .callout.error .callout-body strong { color: var(--red); }
+    .callout.info { background: rgba(0,120,212,0.08); border: 1px solid rgba(0,120,212,0.25); }
+    .callout.info .callout-body strong { color: var(--accent2); }
+
+    /* ── Code blocks ── */
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      overflow-x: auto;
+      margin: 16px 0;
+      position: relative;
+    }
+    pre code {
+      font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #c9d1d9;
+    }
+    .code-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .hl-key { color: #79c0ff; }
+    .hl-str { color: #a5d6ff; }
+    .hl-val { color: #ffa657; }
+    .hl-comment { color: #6e7681; font-style: italic; }
+    .hl-cmd { color: #7ee787; }
+    .hl-flag { color: #ffa657; }
+    .hl-path { color: #d2a8ff; }
+
+    /* ── Tables ── */
+    .table-wrap { overflow-x: auto; margin: 20px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th {
+      background: var(--surface2);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(42,42,58,0.5);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .tag-ok { background: var(--green-bg); color: #4ec94e; border: 1px solid var(--green-border); }
+    .tag-warn { background: var(--yellow-bg); color: var(--yellow); border: 1px solid var(--yellow-border); }
+    .tag-err { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+    .tag-info { background: rgba(0,120,212,0.1); color: var(--accent2); border: 1px solid rgba(0,120,212,0.3); }
+
+    /* ── Checklist ── */
+    .checklist { list-style: none; }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(42,42,58,0.4);
+      font-size: 14px;
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .check-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .check-done { background: var(--green-bg); border: 1px solid var(--green-border); color: #4ec94e; }
+    .check-todo { background: var(--surface2); border: 1px solid var(--border); color: var(--muted); }
+
+    /* ── Steps inline ── */
+    .steps { counter-reset: step; }
+    .step-item {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+      align-items: flex-start;
+    }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(0,120,212,0.15);
+      border: 1px solid rgba(0,120,212,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent2);
+      flex-shrink: 0;
+    }
+    .step-content { flex: 1; padding-top: 4px; }
+    .step-content strong { display: block; margin-bottom: 4px; font-size: 15px; }
+    .step-content p { font-size: 14px; color: var(--muted); margin: 0; }
+
+    /* ── Identity box ── */
+    .identity-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 16px 0;
+    }
+    @media (max-width: 600px) { .identity-grid { grid-template-columns: 1fr; } }
+    .identity-item {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .identity-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .identity-value {
+      font-family: 'Cascadia Code', 'Fira Code', monospace;
+      font-size: 13px;
+      color: var(--accent2);
+      word-break: break-all;
+    }
+
+    /* ── Flow diagram ── */
+    .flow {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      flex-wrap: wrap;
+      margin: 24px 0;
+      justify-content: center;
+    }
+    .flow-step {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      min-width: 110px;
+    }
+    .flow-arrow {
+      color: var(--accent);
+      font-size: 20px;
+      padding: 0 6px;
+    }
+    @media (max-width: 600px) {
+      .flow { flex-direction: column; }
+      .flow-arrow { transform: rotate(90deg); }
+    }
+
+    /* ── Warning banner ── */
+    .banner {
+      background: linear-gradient(135deg, rgba(0,120,212,0.1), rgba(80,230,255,0.05));
+      border: 1px solid rgba(0,120,212,0.3);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin: 24px 0;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .banner-icon { font-size: 28px; flex-shrink: 0; }
+    .banner-text strong { display: block; font-size: 16px; margin-bottom: 6px; color: var(--accent2); }
+    .banner-text p { font-size: 14px; color: var(--muted); margin: 0; }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer a { color: var(--accent2); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── Misc ── */
+    a { color: var(--accent2); }
+    code {
+      font-family: 'Cascadia Code', 'Fira Code', monospace;
+      font-size: 13px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      color: var(--accent2);
+    }
+    hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════ HEADER -->
+<header>
+  <div class="header-badge">📦 Microsoft Store Publishing Guide</div>
+  <h1>Publish Your Electron App<br>to Microsoft Store</h1>
+  <p>A complete, step-by-step guide using <strong>TubeDesk</strong> as a real-world example — from Partner Center setup to certification.</p>
+  <div class="header-meta">
+    <div class="meta-chip">App: <span>TubeDesk</span></div>
+    <div class="meta-chip">Format: <span>MSIX / APPX</span></div>
+    <div class="meta-chip">Framework: <span>Electron + electron-builder</span></div>
+    <div class="meta-chip">Publisher: <span>youtube-desktop</span></div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════ TOC -->
+<nav class="toc container">
+  <h2>Table of Contents</h2>
+  <ol>
+    <li><a href="#s1"><span class="toc-num">1</span> Understanding the Requirements</a></li>
+    <li><a href="#s2"><span class="toc-num">2</span> Partner Center Account Setup</a></li>
+    <li><a href="#s3"><span class="toc-num">3</span> Reserve Your App Name</a></li>
+    <li><a href="#s4"><span class="toc-num">4</span> Get Your Package Identity</a></li>
+    <li><a href="#s5"><span class="toc-num">5</span> Configure package.json</a></li>
+    <li><a href="#s6"><span class="toc-num">6</span> Build the APPX Package</a></li>
+    <li><a href="#s7"><span class="toc-num">7</span> Verify the Package Manifest</a></li>
+    <li><a href="#s8"><span class="toc-num">8</span> Upload &amp; Complete Submission</a></li>
+    <li><a href="#s9"><span class="toc-num">9</span> Certification &amp; Publication</a></li>
+    <li><a href="#s10"><span class="toc-num">10</span> Final Checklist</a></li>
+  </ol>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════ SECTION 1 -->
+<section class="section" id="s1">
+  <div class="section-header">
+    <div class="step-badge">1</div>
+    <div class="section-header-text">
+      <h2>Understanding the Requirements</h2>
+      <p>What Microsoft Store expects before you submit anything</p>
+    </div>
+  </div>
+
+  <p>Microsoft Store accepts two fundamentally different app types. Choosing the wrong one is the most common mistake and will cause validation failures. For an Electron app like TubeDesk, the correct choice is always <strong>MSIX or PWA app</strong>.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>App Type</th>
+          <th>Package Format</th>
+          <th>Code Signing</th>
+          <th>For Electron?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>MSIX or PWA app</strong></td>
+          <td><code>.appx</code> / <code>.msix</code></td>
+          <td>Handled by Store</td>
+          <td><span class="tag tag-ok">✓ Correct</span></td>
+        </tr>
+        <tr>
+          <td>EXE or MSI app</td>
+          <td><code>.exe</code> / <code>.msi</code></td>
+          <td>Must self-sign</td>
+          <td><span class="tag tag-err">✗ Wrong type</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout error">
+    <div class="callout-icon">⛔</div>
+    <div class="callout-body">
+      <strong>Common mistake: registering as EXE or MSI app</strong>
+      <p>TubeDesk was initially registered in Partner Center as an "EXE or MSI app". This caused a code signing validation failure (Policy 10.2.9) because MSI packages must be self-signed with a trusted certificate. The fix is to delete the Win32 entry and create a new <strong>MSIX or PWA app</strong> — which accepts the APPX output from <code>electron-builder</code> and is signed by Microsoft during certification.</p>
+    </div>
+  </div>
+
+  <h3>Key requirements for MSIX submission</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Requirement</th><th>Details</th><th>Status for TubeDesk</th></tr></thead>
+      <tbody>
+        <tr><td>Microsoft Partner Center account</td><td>Individual or company account at partner.microsoft.com</td><td><span class="tag tag-ok">Active</span></td></tr>
+        <tr><td>App name reservation</td><td>Must be unique across the entire Store</td><td><span class="tag tag-ok">TubeDesk reserved</span></td></tr>
+        <tr><td>APPX / MSIX package</td><td>Built on Windows via electron-builder</td><td><span class="tag tag-ok">Built via GitHub Actions</span></td></tr>
+        <tr><td>Package identity match</td><td>publisher CN= and identityName must match Partner Center exactly</td><td><span class="tag tag-ok">Confirmed</span></td></tr>
+        <tr><td>Privacy policy URL</td><td>Must be a publicly reachable URL</td><td><span class="tag tag-warn">Needs hosting</span></td></tr>
+        <tr><td>Store screenshots</td><td>Minimum 1 screenshot at 1366×768 or larger</td><td><span class="tag tag-warn">Needs preparation</span></td></tr>
+        <tr><td>Age rating questionnaire</td><td>Completed in Partner Center</td><td><span class="tag tag-todo">Todo</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ SECTION 2 -->
+<section class="section" id="s2">
+  <div class="section-header">
+    <div class="step-badge">2</div>
+    <div class="section-header-text">
+      <h2>Partner Center Account Setup</h2>
+      <p>Enroll and confirm your publisher identity</p>
+    </div>
+  </div>
+
+  <p>If you do not yet have a Partner Center account, go to <a href="https://partner.microsoft.com" target="_blank">partner.microsoft.com</a> and enroll. Individual accounts cost a one-time fee of approximately $19 USD. Once enrolled, your account will have a fixed set of identity values that you will use in every app you publish.</p>
+
+  <h3>TubeDesk — confirmed account identity</h3>
+  <div class="identity-grid">
+    <div class="identity-item">
+      <div class="identity-label">Publisher Display Name</div>
+      <div class="identity-value">youtube-desktop</div>
+    </div>
+    <div class="identity-item">
+      <div class="identity-label">Account Type</div>
+      <div class="identity-value">Individual</div>
+    </div>
+    <div class="identity-item">
+      <div class="identity-label">Windows Publisher ID</div>
+      <div class="identity-value">youtube-desktop</div>
+    </div>
+    <div class="identity-item">
+      <div class="identity-label">Windows Phone Publisher ID</div>
+      <div class="identity-value">f6d3ec94-333b-410b-8549-456a21f3fda4</div>
+    </div>
+    <div class="identity-item" style="grid-column: 1 / -1;">
+      <div class="identity-label">Package Identity Publisher (CN=…)</div>
+      <div class="identity-value">CN=0A041C83-6229-4D05-83CD-8D8BF7D93CB5</div>
+    </div>
+  </div>
+
+  <div class="callout info">
+    <div class="callout-icon">ℹ️</div>
+    <div class="callout-body">
+      <strong>The CN= value is account-level, not app-level</strong>
+      <p>For individual accounts, the <code>CN=...</code> publisher value is the same for all apps you publish. You can find it at <strong>Partner Center → Account settings → Developer info</strong> under "Windows publisher ID".</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ SECTION 3 -->
+<section class="section" id="s3">
+  <div class="section-header">
+    <div class="step-badge">3</div>
+    <div class="section-header-text">
+      <h2>Reserve Your App Name</h2>
+      <p>Create the MSIX app entry in Partner Center</p>
+    </div>
+  </div>
+
+  <p>Before building anything, you must reserve your app name in Partner Center. This creates the app entry and generates the package identity values you will need for your build configuration. App names must be globally unique across the entire Microsoft Store.</p>
+
+  <div class="steps">
+    <div class="step-item">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <strong>Go to Apps and games → New product</strong>
+        <p>Navigate to <a href="https://partner.microsoft.com/en-us/dashboard/apps-and-games/overview" target="_blank">partner.microsoft.com/dashboard/apps-and-games</a> and click <strong>New product</strong>.</p>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <strong>Select "MSIX or PWA app"</strong>
+        <p>This is critical. Do <em>not</em> choose "EXE or MSI app" for an Electron app built with electron-builder's appx target.</p>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <strong>Check availability and reserve the name</strong>
+        <p>Type your desired name and click <strong>Check availability</strong>. A green checkmark confirms the name is free. Click <strong>Reserve product name</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout warning">
+    <div class="callout-icon">⚠️</div>
+    <div class="callout-body">
+      <strong>Name availability — TubeDesk example</strong>
+      <p>"TubeDesk for Windows" was unavailable in the Store. After testing alternatives, <strong>"TubeDesk"</strong> was available and successfully reserved. Always have 2–3 name alternatives ready before you start.</p>
+    </div>
+  </div>
+
+  <h3>Name availability tips</h3>
+  <p>Microsoft Store name uniqueness is global and case-insensitive. If your preferred name is taken, try shorter variants (e.g. "TubeDesk for Windows" → "TubeDesk"), add a geographic suffix, or use a completely different brand name. Once reserved, you have <strong>3 months</strong> to submit the app or the reservation expires.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ SECTION 4 -->
+<section class="section" id="s4">
+  <div class="section-header">
+    <div class="step-badge">4</div>
+    <div class="section-header-text">
+      <h2>Get Your Package Identity Values</h2>
+      <p>The exact values that must appear in your APPX manifest</p>
+    </div>
+  </div>
+
+  <p>After reserving the app name, Partner Center generates a unique package identity for your app. These values must match <em>exactly</em> in your <code>package.json</code> build configuration — any mismatch will cause the package to fail validation.</p>
+
+  <div class="steps">
+    <div class="step-item">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <strong>Open your app in Partner Center</strong>
+        <p>Go to Apps and games and click on your newly created app.</p>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <strong>Navigate to Product management → Product Identity</strong>
+        <p>This page shows all the values you need for your package manifest.</p>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <strong>Copy all three manifest values</strong>
+        <p>You need <code>Package/Identity/Name</code>, <code>Package/Identity/Publisher</code>, and <code>Package/Properties/PublisherDisplayName</code>.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>TubeDesk — confirmed Product Identity values</h3>
+  <div class="identity-grid">
+    <div class="identity-item">
+      <div class="identity-label">Package/Identity/Name</div>
+      <div class="identity-value">youtube-desktop.TubeDesk</div>
+    </div>
+    <div class="identity-item">
+      <div class="identity-label">Package/Properties/PublisherDisplayName</div>
+      <div class="identity-value">youtube-desktop</div>
+    </div>
+    <div class="identity-item" style="grid-column: 1 / -1;">
+      <div class="identity-label">Package/Identity/Publisher</div>
+      <div class="identity-value">CN=0A041C83-6229-4D05-83CD-8D8BF7D93CB5</div>
+    </div>
+    <div class="identity-item">
+      <div class="identity-label">Package Family Name (PFN)</div>
+      <div class="identity-value">youtube-desktop.TubeDesk_w6dmn9syx3qsr</div>
+    </div>
+    <div class="identity-item">
+      <div class="identity-label">Store ID</div>
+      <div class="identity-value">9NBB6K4WP0ZM</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ SECTION 5 -->
+<section class="section" id="s5">
+  <div class="section-header">
+    <div class="step-badge">5</div>
+    <div class="section-header-text">
+      <h2>Configure package.json</h2>
+      <p>Align your electron-builder config with Partner Center identity</p>
+    </div>
+  </div>
+
+  <p>The <code>build.appx</code> section of <code>package.json</code> controls what goes into the <code>AppxManifest.xml</code> inside your package. Every field in this section must match the values from Partner Center's Product Identity page.</p>
+
+  <div class="code-label">package.json — build.appx section (TubeDesk)</div>
+  <pre><code>{
+  <span class="hl-key">"build"</span>: {
+    <span class="hl-key">"appId"</span>: <span class="hl-str">"se.vinberg.tubedesk"</span>,
+    <span class="hl-key">"productName"</span>: <span class="hl-str">"TubeDesk"</span>,           <span class="hl-comment">// must match reserved Store name</span>
+
+    <span class="hl-key">"appx"</span>: {
+      <span class="hl-key">"applicationId"</span>:       <span class="hl-str">"TubeDesk"</span>,
+      <span class="hl-key">"displayName"</span>:         <span class="hl-str">"TubeDesk"</span>,           <span class="hl-comment">// Partner Center app name</span>
+      <span class="hl-key">"identityName"</span>:        <span class="hl-str">"youtube-desktop.TubeDesk"</span>, <span class="hl-comment">// Package/Identity/Name</span>
+      <span class="hl-key">"publisher"</span>:           <span class="hl-str">"CN=0A041C83-6229-4D05-83CD-8D8BF7D93CB5"</span>, <span class="hl-comment">// Package/Identity/Publisher</span>
+      <span class="hl-key">"publisherDisplayName"</span>: <span class="hl-str">"youtube-desktop"</span>,    <span class="hl-comment">// PublisherDisplayName</span>
+      <span class="hl-key">"backgroundColor"</span>:     <span class="hl-str">"#0f0f0f"</span>,
+      <span class="hl-key">"languages"</span>:           [<span class="hl-str">"en-US"</span>],
+      <span class="hl-key">"artifactName"</span>:        <span class="hl-str">"TubeDesk-Store-${version}.${ext}"</span>
+    }
+  }
+}</code></pre>
+
+  <h3>Field mapping: package.json → AppxManifest.xml</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>package.json field</th>
+          <th>AppxManifest.xml attribute</th>
+          <th>Source</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>appx.identityName</code></td><td><code>Identity Name=</code></td><td>Partner Center → Product Identity</td></tr>
+        <tr><td><code>appx.publisher</code></td><td><code>Identity Publisher=</code></td><td>Partner Center → Product Identity</td></tr>
+        <tr><td><code>appx.publisherDisplayName</code></td><td><code>PublisherDisplayName</code></td><td>Partner Center → Product Identity</td></tr>
+        <tr><td><code>appx.displayName</code></td><td><code>DisplayName</code></td><td>Must match reserved app name</td></tr>
+        <tr><td><code>appx.applicationId</code></td><td><code>Application Id=</code></td><td>Your choice — keep stable after first publish</td></tr>
+        <tr><td><code>appx.languages</code></td><td><code>Resources Language=</code></td><td>Use <code>en-US</code> for English-only apps</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout error">
+    <div class="callout-icon">⛔</div>
+    <div class="callout-body">
+      <strong>identityName mismatch — the most common build error</strong>
+      <p>TubeDesk originally had <code>identityName: "youtube-desktop.TubeDeskForWindows"</code> but Partner Center generated <code>youtube-desktop.TubeDesk</code> after the name reservation. This mismatch would have caused Store validation to reject the package. Always copy the exact value from the Product Identity page after reserving the name.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ SECTION 6 -->
+<section class="section" id="s6">
+  <div class="section-header">
+    <div class="step-badge">6</div>
+    <div class="section-header-text">
+      <h2>Build the APPX Package</h2>
+      <p>APPX must be built on Windows — use GitHub Actions or a local machine</p>
+    </div>
+  </div>
+
+  <div class="banner">
+    <div class="banner-icon">🪟</div>
+    <div class="banner-text">
+      <strong>Windows-only build requirement</strong>
+      <p>electron-builder's <code>appx</code> target requires a real Windows environment. It cannot be built on Linux, macOS, or WSL. Use GitHub Actions with <code>windows-latest</code> runner (free for public repos) or a local Windows 10/11 machine.</p>
+    </div>
+  </div>
+
+  <h3>Option A — GitHub Actions (recommended)</h3>
+  <p>TubeDesk uses a <code>build-store</code> job in its GitHub Actions workflow that automatically builds the APPX on every push to <code>main</code>. The workflow is already configured in the repository.</p>
+
+  <div class="code-label">.github/workflows/build-windows.yml — build-store job</div>
+  <pre><code><span class="hl-key">build-store</span>:
+  <span class="hl-key">runs-on</span>: <span class="hl-val">windows-latest</span>
+  <span class="hl-key">timeout-minutes</span>: <span class="hl-val">30</span>
+
+  <span class="hl-key">steps</span>:
+    - <span class="hl-key">uses</span>: <span class="hl-val">actions/checkout@v4</span>
+    - <span class="hl-key">uses</span>: <span class="hl-val">actions/setup-node@v4</span>
+      <span class="hl-key">with</span>:
+        <span class="hl-key">node-version</span>: <span class="hl-str">"22.12.0"</span>
+        <span class="hl-key">cache</span>: <span class="hl-str">npm</span>
+    - <span class="hl-key">run</span>: <span class="hl-cmd">npm ci</span>
+    - <span class="hl-key">run</span>: <span class="hl-cmd">npm run build:store</span>
+    - <span class="hl-key">uses</span>: <span class="hl-val">actions/upload-artifact@v4</span>
+      <span class="hl-key">with</span>:
+        <span class="hl-key">name</span>: <span class="hl-str">TubeDesk-Windows-Store-Package</span>
+        <span class="hl-key">path</span>: |
+          <span class="hl-path">dist/*.appx</span>
+          <span class="hl-path">dist/*.msix</span>
+        <span class="hl-key">if-no-files-found</span>: <span class="hl-val">error</span></code></pre>
+
+  <p>After the workflow completes, download the <strong>TubeDesk-Windows-Store-Package</strong> artifact from the Actions tab. It contains the <code>.appx</code> file ready for upload.</p>
+
+  <h3>Option B — Local Windows machine</h3>
+  <div class="code-label">PowerShell</div>
+  <pre><code><span class="hl-cmd">npm ci</span>
+<span class="hl-cmd">npm run build:store</span>
+<span class="hl-comment"># Output: dist/TubeDesk-Store-0.4.7.appx</span></code></pre>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ SECTION 7 -->
+<section class="section" id="s7">
+  <div class="section-header">
+    <div class="step-badge">7</div>
+    <div class="section-header-text">
+      <h2>Verify the Package Manifest</h2>
+      <p>Confirm identity values before uploading to Partner Center</p>
+    </div>
+  </div>
+
+  <p>Before uploading, it is good practice to inspect the generated <code>AppxManifest.xml</code> to confirm that all identity values match Partner Center. A mismatch at this stage will cause the submission to fail.</p>
+
+  <div class="code-label">PowerShell — inspect AppxManifest.xml</div>
+  <pre><code><span class="hl-comment"># Extract the APPX and read the manifest</span>
+<span class="hl-cmd">Remove-Item</span> <span class="hl-flag">-Recurse -Force</span> <span class="hl-path">.\dist\appx-unpacked</span> <span class="hl-flag">-ErrorAction SilentlyContinue</span>
+<span class="hl-cmd">Expand-Archive</span> <span class="hl-flag">-Path</span> <span class="hl-path">.\dist\*.appx</span> <span class="hl-flag">-DestinationPath</span> <span class="hl-path">.\dist\appx-unpacked</span> <span class="hl-flag">-Force</span>
+<span class="hl-cmd">Get-Content</span> <span class="hl-path">.\dist\appx-unpacked\AppxManifest.xml</span> | <span class="hl-cmd">Select-String</span> <span class="hl-str">"Identity|Publisher|DisplayName"</span></code></pre>
+
+  <h3>Expected output for TubeDesk</h3>
+  <div class="code-label">AppxManifest.xml — key identity lines</div>
+  <pre><code><span class="hl-key">Identity</span> <span class="hl-flag">Name</span>=<span class="hl-str">"youtube-desktop.TubeDesk"</span>
+         <span class="hl-flag">Publisher</span>=<span class="hl-str">"CN=0A041C83-6229-4D05-83CD-8D8BF7D93CB5"</span>
+         <span class="hl-flag">Version</span>=<span class="hl-str">"0.4.7.0"</span>
+
+<span class="hl-key">DisplayName</span>=<span class="hl-str">"TubeDesk"</span>
+<span class="hl-key">PublisherDisplayName</span>=<span class="hl-str">"youtube-desktop"</span></code></pre>
+
+  <div class="callout success">
+    <div class="callout-icon">✅</div>
+    <div class="callout-body">
+      <strong>All values confirmed correct</strong>
+      <p>The manifest values above match the Partner Center Product Identity page exactly. The package is ready for upload.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ SECTION 8 -->
+<section class="section" id="s8">
+  <div class="section-header">
+    <div class="step-badge">8</div>
+    <div class="section-header-text">
+      <h2>Upload &amp; Complete Submission</h2>
+      <p>Fill in all required Partner Center sections and submit</p>
+    </div>
+  </div>
+
+  <p>With the APPX package ready, you can now create a submission in Partner Center. A submission requires several sections to be completed before you can submit to the Store.</p>
+
+  <div class="flow">
+    <div class="flow-step">Packages</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Store listing</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Properties</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Age ratings</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Availability</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Submit</div>
+  </div>
+
+  <h3>Packages section</h3>
+  <p>Upload the <code>.appx</code> file. Partner Center will run automated validation checks. For a correctly configured MSIX package, all checks should pass. Common checks include malware scanning, silent install verification, and identity validation.</p>
+
+  <h3>Store listing section</h3>
+  <p>Provide the app's public-facing description. All text must be in English if your package language is <code>en-US</code>. Below is the listing used for TubeDesk.</p>
+
+  <div class="card">
+    <div class="card-title">📝 TubeDesk — Store listing content</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Field</th><th>Content</th></tr></thead>
+        <tbody>
+          <tr><td><strong>App name</strong></td><td>TubeDesk</td></tr>
+          <tr><td><strong>Short description</strong></td><td>A clean, unofficial desktop wrapper for YouTube and YouTube Music on Windows.</td></tr>
+          <tr><td><strong>Long description</strong></td><td>TubeDesk gives YouTube and YouTube Music a dedicated desktop experience on Windows. It provides a polished app window, persistent sign-in, quick navigation, mini-player support, always-on-top mode, focus mode, system tray integration, mute controls, zoom controls, and keyboard shortcuts.</td></tr>
+          <tr><td><strong>Category</strong></td><td>Entertainment or Music</td></tr>
+          <tr><td><strong>Privacy policy URL</strong></td><td>Public URL hosting PRIVACY.md (e.g. GitHub raw or GitHub Pages)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="callout warning">
+    <div class="callout-icon">⚠️</div>
+    <div class="callout-body">
+      <strong>Unofficial app disclaimer required</strong>
+      <p>TubeDesk is not affiliated with Google or YouTube. The Store listing must include a clear disclaimer: <em>"TubeDesk is an unofficial application and is not affiliated with, endorsed by, or approved by Google LLC or YouTube. YouTube and YouTube Music are trademarks of Google LLC."</em></p>
+    </div>
+  </div>
+
+  <h3>Screenshots</h3>
+  <p>At least one screenshot is required. Screenshots must be at least 1366×768 pixels. Any visible text in screenshots must be in English (matching the <code>en-US</code> package language). Recommended sizes are 1366×768, 1920×1080, or 2560×1440.</p>
+
+  <h3>Age ratings</h3>
+  <p>Complete the IARC questionnaire in Partner Center. For a YouTube wrapper with no user-generated content features, the rating will typically be <strong>Everyone (3+)</strong> or <strong>Everyone (7+)</strong> depending on your answers.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ SECTION 9 -->
+<section class="section" id="s9">
+  <div class="section-header">
+    <div class="step-badge">9</div>
+    <div class="section-header-text">
+      <h2>Certification &amp; Publication</h2>
+      <p>What happens after you click Submit</p>
+    </div>
+  </div>
+
+  <p>After submission, Microsoft runs both automated and manual certification checks. The typical timeline for a new app is 1–3 business days, though it can take up to 7 days in some cases.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Certification stage</th><th>What is checked</th><th>Typical duration</th></tr></thead>
+      <tbody>
+        <tr><td>Pre-processing</td><td>Package format, manifest validity, file integrity</td><td>Minutes</td></tr>
+        <tr><td>Automated testing</td><td>Windows App Certification Kit (WACK) tests, security scan</td><td>Hours</td></tr>
+        <tr><td>Content review</td><td>Store listing text, screenshots, age rating accuracy</td><td>1–2 days</td></tr>
+        <tr><td>Publication</td><td>App goes live in the Store</td><td>After approval</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>If certification fails</h3>
+  <div class="steps">
+    <div class="step-item">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <strong>Open the failure report in Partner Center</strong>
+        <p>The report will identify the specific policy or test that failed.</p>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <strong>Fix the issue in your code or configuration</strong>
+        <p>Common failures include identity mismatches, missing privacy policy, or policy violations in the app description.</p>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <strong>Rebuild and create a new submission</strong>
+        <p>Bump the version in <code>package.json</code>, rebuild via GitHub Actions, and upload the new package in a new submission.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout info">
+    <div class="callout-icon">ℹ️</div>
+    <div class="callout-body">
+      <strong>Store URL is available immediately after reservation</strong>
+      <p>TubeDesk's Store URL is already live at <a href="https://apps.microsoft.com/detail/9NBB6K4WP0ZM" target="_blank">apps.microsoft.com/detail/9NBB6K4WP0ZM</a> — it will show the app once certification passes and the submission is published.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ SECTION 10 -->
+<section class="section" id="s10">
+  <div class="section-header">
+    <div class="step-badge">10</div>
+    <div class="section-header-text">
+      <h2>Final Checklist</h2>
+      <p>Everything that must be in order before submitting TubeDesk</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔧 Configuration</div>
+    <ul class="checklist">
+      <li><div class="check-icon check-done">✓</div> <code>appx.identityName</code> = <code>youtube-desktop.TubeDesk</code> (matches Partner Center)</li>
+      <li><div class="check-icon check-done">✓</div> <code>appx.publisher</code> = <code>CN=0A041C83-6229-4D05-83CD-8D8BF7D93CB5</code></li>
+      <li><div class="check-icon check-done">✓</div> <code>appx.publisherDisplayName</code> = <code>youtube-desktop</code></li>
+      <li><div class="check-icon check-done">✓</div> <code>appx.displayName</code> = <code>TubeDesk</code></li>
+      <li><div class="check-icon check-done">✓</div> <code>appx.languages</code> = <code>["en-US"]</code></li>
+      <li><div class="check-icon check-done">✓</div> Partner Center app type is <strong>MSIX or PWA app</strong> (not Win32)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📦 Build</div>
+    <ul class="checklist">
+      <li><div class="check-icon check-done">✓</div> GitHub Actions <code>build-store</code> job passes on <code>main</code></li>
+      <li><div class="check-icon check-done">✓</div> <code>TubeDesk-Windows-Store-Package</code> artifact downloaded</li>
+      <li><div class="check-icon check-todo">○</div> AppxManifest.xml identity values verified against Partner Center</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📋 Partner Center Submission</div>
+    <ul class="checklist">
+      <li><div class="check-icon check-done">✓</div> App name <strong>TubeDesk</strong> reserved (Store ID: <code>9NBB6K4WP0ZM</code>)</li>
+      <li><div class="check-icon check-todo">○</div> <code>.appx</code> package uploaded to Packages section</li>
+      <li><div class="check-icon check-todo">○</div> Store listing completed (English only)</li>
+      <li><div class="check-icon check-todo">○</div> Privacy policy URL is public and reachable</li>
+      <li><div class="check-icon check-todo">○</div> Screenshots prepared (1366×768 minimum, English text only)</li>
+      <li><div class="check-icon check-todo">○</div> Age ratings questionnaire completed</li>
+      <li><div class="check-icon check-todo">○</div> Availability and pricing configured</li>
+      <li><div class="check-icon check-todo">○</div> All validation errors resolved</li>
+      <li><div class="check-icon check-todo">○</div> Submitted to the Store</li>
+    </ul>
+  </div>
+
+  <div class="callout success">
+    <div class="callout-icon">🎉</div>
+    <div class="callout-body">
+      <strong>You're almost there!</strong>
+      <p>All code configuration is complete and pushed to GitHub. The remaining steps are uploading the built APPX to Partner Center and filling in the submission metadata. After submission, Microsoft will review and publish TubeDesk within 1–3 business days.</p>
+    </div>
+  </div>
+</section>
+
+<hr style="max-width:960px;margin:0 auto 40px;">
+
+<!-- ═══════════════════════════════════════════════════════ FOOTER -->
+<footer>
+  <p>
+    <strong>TubeDesk</strong> — unofficial YouTube &amp; YouTube Music desktop wrapper for Windows<br>
+    <a href="https://github.com/vinberg88/youtube-desktop-win" target="_blank">github.com/vinberg88/youtube-desktop-win</a>
+    &nbsp;·&nbsp;
+    <a href="https://apps.microsoft.com/detail/9NBB6K4WP0ZM" target="_blank">Microsoft Store: 9NBB6K4WP0ZM</a>
+    &nbsp;·&nbsp;
+    <a href="https://partner.microsoft.com/en-us/dashboard/products/9NBB6K4WP0ZM/overview" target="_blank">Partner Center</a>
+  </p>
+  <p style="margin-top:10px;">YouTube and YouTube Music are trademarks of Google LLC. TubeDesk is not affiliated with Google LLC.</p>
+</footer>
+
+</body>
+</html>
